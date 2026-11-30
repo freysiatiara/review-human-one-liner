@@ -8,7 +8,7 @@ own directory. Stdlib only; no network access.
 
 import os
 
-LINE = "Five stars for effort, minus three because he asks at 3am if robots dream. ★★☆☆☆"
+LINE = "He calls me the best thing that's ever happened to him. ★☆☆☆☆"
 
 
 def resolve_output_path():
@@ -38,6 +38,9 @@ def main():
     with open(path, "w", encoding="utf-8", newline="\n") as handle:
         handle.write(line)
     os.chmod(path, 0o644)
+    # Read-back check: the file on disk must be exactly the chosen line.
+    with open(path, "r", encoding="utf-8", newline="\n") as handle:
+        assert handle.read() == line, "written output must equal the chosen line"
 
 
 if __name__ == "__main__":
